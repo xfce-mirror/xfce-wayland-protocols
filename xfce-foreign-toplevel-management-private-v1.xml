@@ -104,7 +104,7 @@
       <entry name="shaded" value="0" summary="The toplevel is 'rolled up' or 'shaded', usually meaning the window's title bar is visible, but the contents are not"/>
       <entry name="skip_pager" value="1" summary="The toplevel should not be shown in the desktop pager view"/>
       <entry name="skip_tasklist" value="2" summary="The toplevel should not be shown in a desktop task or window list"/>
-      <entry name="sticky" value="3" summary="The toplevel should be shown on all workspaces within its workspace group"/>
+      <entry name="pinned" value="3" summary="The toplevel should be shown on all workspaces within its workspace group"/>
       <entry name="above" value="4" summary="The toplevel should be stacked above other windows"/>
       <entry name="below" value="5" summary="The toplevel should be stacked below other windows"/>
       <entry name="demands_attention" value="6" summary="The toplevel has some urgent information waiting"/>
@@ -118,14 +118,14 @@
       <description summary="Unsets the toplevel's shaded state"/>
     </request>
 
-    <request name="set_sticky">
-      <description summary="Sets the toplevel's sticky state">
-        A sticky toplevel appears on all workspaces in its workspace group.
+    <request name="set_pinned">
+      <description summary="Sets the toplevel's pinned state">
+        A pinned toplevel appears on all workspaces in its workspace group.
       </description>
     </request>
 
-    <request name="unset_sticky">
-      <description summary="Unsets the toplevel's sticky state"/>
+    <request name="unset_pinned">
+      <description summary="Unsets the toplevel's pinned state"/>
     </request>
 
     <request name="set_above">
@@ -211,7 +211,7 @@
       <description summary="Moves the toplevel to another workspace">
         Requests that the compositor move the toplevel to the specified workspace.
 
-        Sticky windows cannot be moved to a particular workspace. The sticky
+        Pinned windows cannot be moved to a particular workspace. The pinned
         state must first be unset.
 
         The compositor may choose to ignore this request.
@@ -335,9 +335,9 @@
         A toplevel can either be on only one workspace, or on all workspaces in
         a particular group.
 
-        If a workspace is made "sticky", that is, placed on all workspaces, this
+        If a toplevel is made "pinned", that is, placed on all workspaces, this
         event will not be emitted for any workspaces. Instead, the state event
-        will include the sticky state.
+        will include the pinned state.
 
         A workspace_enter event will always be preceded by a workspace_leave
         event, except for the first workspace_enter event received after the
@@ -361,9 +361,9 @@
         A toplevel can either be on only one workspace, or on all workspaces in
         a particular group.
 
-        If a workspace is made "sticky", that is, placed on all workspaces, this
+        If a workspace is made "pinned", that is, placed on all workspaces, this
         event will be emitted for the previous single workspace it was on,
-        followed by a new state event that includes the sticky state.
+        followed by a new state event that includes the pinned state.
 
         A workspace_leave event will always be preceded by a workspace_enter
         event.
